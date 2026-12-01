@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anil Kumar — Dentist and data analyst, University of Pennsylvania</title>
+<meta name="description" content="Anil Kumar, BDS, MPH. Dentist and data analyst studying HIV, oral health, the microbiome, and aging at the University of Pennsylvania School of Dental Medicine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F8F9;      /* cool white */
+    --surface:#E1EEF1;    /* pale aqua */
+    --ink:#13262E;        /* deep petrol ink */
+    --muted:#5B6B72;
+    --teal:#0D6676;       /* blue teal, primary */
+    --rose:#B0843A;       /* antique gold accent */
+    --line:#D4E0E4;
+    --serif:"Newsreader", Georgia, serif;
+    --sans:"Figtree", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--rose)}
+  :focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(245,248,249,.88);backdrop-filter:blur(10px)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:1.25rem;color:var(--ink);text-decoration:none}
+  .menu{display:flex;gap:30px;list-style:none}
+  .menu a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .menu a:hover{color:var(--ink)}
+  .burger{display:none;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 110px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,6.5vw,5.2rem);line-height:1.02;letter-spacing:-.015em}
+  .roles{margin:22px 0 28px;font-size:1.1rem;color:var(--teal);font-weight:500}
+  .intro{font-family:var(--serif);font-size:1.28rem;line-height:1.6;color:#34454C;max-width:34em}
+  .actions{display:flex;align-items:center;gap:26px;margin-top:36px}
+  .btn{background:var(--teal);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:500;font-size:.95rem}
+  .btn:hover{background:var(--ink);color:#fff}
+  .portrait{position:relative;justify-self:end;width:100%;max-width:380px}
+  .arch{box-shadow:18px 18px 0 var(--surface);position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;background:linear-gradient(170deg,#CBE2E7,#4F93A0)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .arch .fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:4rem;font-weight:300;color:#fff}
+  .portrait p{position:relative;margin-top:30px;font-size:.88rem;color:var(--muted);text-align:right}
+
+  .hero-grid > *{animation:rise .9s ease both}
+  .hero-grid > .portrait{animation-delay:.15s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.hero-grid > *{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- sections ---------- */
+  section.block{padding:88px 0;border-top:1px solid var(--line)}
+  .split{display:grid;grid-template-columns:220px 1fr;gap:48px}
+  .split > h2{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.2;position:sticky;top:96px;align-self:start}
+  .prose p{max-width:38em;margin-bottom:1.1em;color:#34454C}
+  .prose p.big{font-family:var(--serif);font-size:1.45rem;line-height:1.5;color:var(--ink)}
+
+  /* focus areas */
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+  .areas h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:8px;padding-top:16px;border-top:2px solid var(--teal)}
+  .areas p{font-size:.95rem;color:var(--muted)}
+
+  /* journey timeline */
+  .journey{list-style:none;position:relative}
+  .journey::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
+  .journey li{position:relative;padding:0 0 34px 34px}
+  .journey li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--teal)}
+  .journey li.next::before{border-style:dashed;border-color:var(--rose)}
+  .journey .when{font-size:.88rem;color:var(--teal);font-weight:500}
+  .journey h3{font-family:var(--serif);font-weight:500;font-size:1.22rem;margin:2px 0 4px}
+  .journey p{color:var(--muted);font-size:.96rem;max-width:40em}
+
+  /* research list */
+  .projects{list-style:none}
+  .projects li{display:grid;grid-template-columns:1fr 150px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .projects li:first-child{padding-top:0}
+  .projects h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:4px}
+  .projects p{color:var(--muted);font-size:.96rem;max-width:40em}
+  .projects .status{font-size:.86rem;color:var(--teal);text-align:right;padding-top:5px}
+
+  /* publications */
+  .group{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15rem;color:var(--muted);margin:0 0 6px}
+  .group + .pubs{margin-bottom:44px}
+  .pubs{list-style:none}
+  .pubs li{padding:20px 0;border-bottom:1px solid var(--line)}
+  .pubs h3{font-family:var(--serif);font-weight:500;font-size:1.13rem;line-height:1.4}
+  .pubs h3 a{color:var(--ink);text-decoration:none}
+  .pubs h3 a:hover{color:var(--teal);text-decoration:underline}
+  .pubs .au{font-size:.9rem;color:#43545B;margin-top:6px}
+  .pubs .au b{color:var(--teal);font-weight:600}
+  .pubs .src{font-size:.88rem;color:var(--muted);margin-top:2px}
+  .tag{display:inline-block;font-size:.76rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--teal);margin-left:8px;vertical-align:2px}
+  .tag.rose{background:#F5EBDA;color:#8A6224}
+
+  /* talks */
+  .talks{list-style:none}
+  .talks li{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .talks .yr{font-family:var(--serif);font-size:1.2rem;color:var(--teal)}
+  .talks h3{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.4}
+  .talks p{font-size:.9rem;color:var(--muted);margin-top:3px}
+
+  /* life */
+  .life{background:var(--surface);border-top:0}
+  .life-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .moment .ph{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#C6DEE4,#45899A)}
+  .moment .ph img{width:100%;height:100%;object-fit:cover}
+  .moment .ph span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+  .moment h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:18px 0 6px}
+  .moment p{color:#36474E;max-width:32em}
+
+  /* honors & service */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .two h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:10px}
+  .two ul{list-style:none}
+  .two li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+  .two li span{display:block;color:var(--muted);font-size:.88rem}
+
+  /* contact */
+  .contact .prose p.big{max-width:22em}
+  .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+  .links a{font-weight:500}
+  footer{padding:40px 0 56px;color:var(--muted);font-size:.86rem}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero{padding:40px 0 80px}
+    .hero-grid{grid-template-columns:1fr;gap:56px}
+    .portrait{justify-self:start;max-width:300px}
+    .portrait p{text-align:left}
+    .split{grid-template-columns:1fr;gap:24px}
+    .split > h2{position:static}
+    .areas,.life-grid,.two{grid-template-columns:1fr}
+    .projects li{grid-template-columns:1fr;gap:6px}
+    .projects .status{text-align:left;padding-top:0}
+    .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0}
+    .menu.open{display:flex}
+    .menu a{display:block;padding:12px 28px}
+    .burger{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="brand">Anil Kumar</a>
+    <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#life">Life</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Anil Kumar</h1>
+      <p class="roles">Dentist. Data analyst. University of Pennsylvania.</p>
+      <p class="intro">I trained as a dentist and now study population health. At Penn Dental Medicine I lead data analysis for research on mothers and young people living with HIV in Nigeria, looking at how HIV shapes oral health, the oral microbiome, biological aging, and the developing brain.</p>
+      <div class="actions">
+        <a href="#research" class="btn">See my research</a>
+        <a href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="arch">
+        <span class="fallback" aria-hidden="true">AK</span>
+        <!-- Upload your photo to assets/headshot.jpg and it appears here automatically -->
+        <img src="assets/headshot.jpg" alt="Portrait of Anil Kumar" onerror="this.remove()">
+      </div>
+      <p>Philadelphia, Pennsylvania</p>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="block" id="about">
+  <div class="wrap split">
+    <h2>About</h2>
+    <div class="prose">
+      <p class="big">I care about careful methods, clear writing, and research that stays close to the people it describes.</p>
+      <p>My path started in the dental clinic, moved through fieldwork in Tanzania, and led to an MPH in epidemiology at Drexel University, where I graduated as valedictorian. Since 2024 I've been a research specialist in the Coker Lab at the University of Pennsylvania School of Dental Medicine.</p>
+      <p>Day to day, I build the lab's REDCap databases, manage study data moving between Nigeria and five U.S. institutions, run the statistical analyses, and help turn the results into papers, grants, and talks. I also mentor dental and undergraduate students starting out in research.</p>
+
+      <div class="areas">
+        <div>
+          <h3>HIV and oral health</h3>
+          <p>Oral HPV, dental disease, and immune markers in mothers and youth with and without HIV.</p>
+        </div>
+        <div>
+          <h3>Microbiome and aging</h3>
+          <p>How the oral and gut microbiome relate to epigenetic aging and cognition in people living with HIV.</p>
+        </div>
+        <div>
+          <h3>Methods</h3>
+          <p>Longitudinal and survival models, causal inference, microbiome statistics, and reproducible R pipelines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="block" id="journey">
+  <div class="wrap split">
+    <h2>Journey</h2>
+    <ol class="journey">
+      <li><span class="when">Dental school</span><h3>Bachelor of Dental Surgery</h3><p>Clinical training that still shapes how I read a dataset: every row is a patient.</p></li>
+      <li><span class="when">Karatu, Tanzania</span><h3>Field research with World Vision</h3><p>Three months studying household water access and childhood diarrhea.</p></li>
+      <li><span class="when">2022 to 2024, Philadelphia</span><h3>MPH in Epidemiology, Drexel University</h3><p>Biostatistics minor, with PhD-level coursework in causal inference and advanced GIS. Research on urban health, Alzheimer's disease, and gentrification at the Urban Health Collaborative.</p></li>
+      <li><span class="when">2024 to now</span><h3>Research Specialist, Coker Lab, Penn Dental Medicine</h3><p>Began as a clinical research coordinator; now lead analyst across the lab's HIV studies.</p></li>
+      <li><span class="when">2025</span><h3>MBL STAMPS, Woods Hole</h3><p>Intensive course on analyzing microbial population structures.</p></li>
+      <li class="next"><span class="when">Next</span><h3>Doctoral training in epidemiology</h3><p>Building on causal methods for HIV, oral health, and aging.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section class="block" id="research">
+  <div class="wrap split">
+    <h2>Research</h2>
+    <ul class="projects">
+      <li><div><h3>HOMINY: oral HPV in Nigerian mothers and youth</h3><p>A cohort of 1,075 participants followed over four visits. I lead the analyses of oral HPV prevalence, persistence, and clearance by HIV status, including mother and child sharing of HPV types and gaps in vaccine coverage.</p></div><span class="status">Published and in preprint</span></li>
+      <li><div><h3>uBLOoM: the oral microbiome and the adolescent brain</h3><p>Oral microbiome signatures in adolescents with and without perinatally acquired HIV, and how they relate to cognitive performance and epigenetic aging.</p></div><span class="status">Under review, CROI 2027</span></li>
+      <li><div><h3>iHOME: aging, cognition, and the gut and mouth</h3><p>Epigenetic clocks, cognitive testing, and saliva and stool microbiome data in adults living with HIV. Preliminary data for a new grant proposal.</p></div><span class="status">Active</span></li>
+      <li><div><h3>Cytokines across HIV exposure groups</h3><p>Plasma and salivary cytokine profiles in children, tracked over time by HIV and HPV status.</p></div><span class="status">Preprint</span></li>
+      <li><div><h3>Clinical dentistry at Penn</h3><p>Analyses for endodontic microsurgery outcomes and dental implant stability with Penn Dental faculty.</p></div><span class="status">Accepted and ongoing</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section class="block" id="publications">
+  <div class="wrap split">
+    <h2>Publications</h2>
+    <div>
+      <p class="group">Published and accepted</p>
+      <ul class="pubs">
+        <li>
+          <h3><a href="https://doi.org/10.1097/INF.0000000000005305" target="_blank" rel="noopener">Epigenetic age acceleration, neurocognition and oral health in Nigerian adolescents with and without HIV</a></h3>
+          <p class="au">Kinkade CW, Sheng Q, Peter O, <b>Kumar A</b>, Olumefun S, Hu J, Coker MO, Shiau S</p>
+          <p class="src"><em>Pediatric Infectious Disease Journal</em>, 2026; 45(12): 1062–1069</p>
+        </li>
+        <li>
+          <h3><a href="https://doi.org/10.1186/s12889-026-29077-3" target="_blank" rel="noopener">Oral HPV prevalence and its associations with HIV, oral health, immune function, and behavioral factors among youth and mothers in Nigeria: a cross-sectional study</a></h3>
+          <p class="au"><b>Kumar A</b>, Peter O, Osagie E, Chen J, Akhigbe P, Liu J, Idemudia NL, Kavecky P, Obuekwe O, Eki Udoko FE, Schlecht NF, Bromberg Y, Osazuwa-Peters N, Coker MO</p>
+          <p class="src"><em>BMC Public Health</em>, 2026; 26: 3458</p>
+        </li>
+        <li>
+          <h3>Oral and systemic immune phenotype stratification reveals heterogeneity in immune–microbiome associations in children across perinatal HIV exposure groups <span class="tag">Accepted</span></h3>
+          <p class="au">Abulude IJ, Ilada A, Mann AE, Singh S, Fitzgerald-Bocarsly P, Osagie E, Akhigbe P, Okoh-Aihe P, <b>Kumar A</b>, Obuekwe O, Richards V, Coker M</p>
+          <p class="src"><em>Frontiers in Immunology</em></p>
+        </li>
+        <li>
+          <h3>Cortical bone regeneration and periradicular healing following endodontic microsurgery grafted with leukocyte and platelet-rich fibrin (L-PRF): one-year evaluation with cone beam computed tomography <span class="tag">Accepted</span></h3>
+          <p class="au">Grinsell A, Karabucak B, Kohli MR, <b>Kumar A</b>, Kratchman S</p>
+          <p class="src"><em>Journal of Endodontics</em></p>
+        </li>
+        <li>
+          <h3><a href="https://doi.org/10.1007/s40615-025-02735-9" target="_blank" rel="noopener">Gentrification and fear of displacement: a quantitative study of older Black and white US adults</a></h3>
+          <p class="au">Hernandez MA, Hirsch JA, Mucciaccio FA, <b>Kumar A</b>, Tabb LP, Finlay JM, Bader MDM, Bennett A, Michael YL, Lovasi GS</p>
+          <p class="src"><em>Journal of Racial and Ethnic Health Disparities</em>, 2025</p>
+        </li>
+      </ul>
+
+      <p class="group">Preprints and under review</p>
+      <ul class="pubs">
+        <li>
+          <h3><a href="https://doi.org/10.64898/2026.11.05.26367373" target="_blank" rel="noopener">Natural history of oral human papillomavirus in Nigerian mothers and youth with and without HIV: a prospective cohort study</a></h3>
+          <p class="au"><b>Kumar A</b>, Peter O, Osagie E, Liu J, Byrd MC, Chen J, Akhigbe P, Idemudia NL, Abulude IJ, Kavecky P, Obuekwe O, Eki-Udoko FE, Schlecht NF, Bromberg Y, Osazuwa-Peters N, Coker MO</p>
+          <p class="src"><em>medRxiv</em>, 2026. PMID 43060704</p>
+        </li>
+        <li>
+          <h3><a href="https://doi.org/10.64898/2026.11.24.26368905" target="_blank" rel="noopener">Distinct systemic and salivary cytokine profiles in children with perinatal HIV exposure and infection</a></h3>
+          <p class="au">Ilada AG, Abulude IJ, Singh S, Osagie E, Akhigbe P, <b>Kumar A</b>, Obuekwe O, Bocarsly P, Richards VP, Coker M</p>
+          <p class="src"><em>medRxiv</em>, 2026</p>
+        </li>
+        <li>
+          <h3>Unique oral microbiota signatures and neurocognitive function in adolescents with and without perinatally acquired HIV <span class="tag">Under review</span></h3>
+          <p class="au">Coker MO, <b>Kumar A</b>, Peter O, Abulude IJ, Sheng Q, Akhigbe P, Osagie E, Pan Q, Aliyu AT, Liu J, Idemudia NL, Obuekwe O, Shiau S, uBLOoM Study Team</p>
+          <p class="src"><em>Scientific Reports</em></p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TALKS ============ -->
+<section class="block" id="talks">
+  <div class="wrap split">
+    <h2>Talks</h2>
+    <ul class="talks">
+      <li><span class="yr">2027</span><div><h3>Oral microbiome signatures and cognition in adolescents with perinatally acquired HIV in Nigeria <span class="tag rose">Science Spotlight</span></h3><p>Conference on Retroviruses and Opportunistic Infections (CROI). New Researcher Scholarship recipient.</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Oral–brain–aging axis in adolescents with and without perinatal HIV</h3><p>AADOCR Annual Meeting</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Distinct gut and oral microbial structures of biologic aging and cognitive function in adults with and without HIV</h3><p>Penn–CHOP Microbiome Symposium</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Epigenetic age acceleration is not mirrored by cognitive performance in people with and without HIV</h3><p>Penn Center for AIDS Research (CFAR)</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Interplay of factors associated with oral HPV by HIV status <span class="tag rose">Oral presentation</span></h3><p>IADR General Session. Also served as session chair.</p></div></li>
+      <li><span class="yr">2025</span><div><h3>Neighborhood physical disorder and prevalence of Alzheimer's disease across five urban regions</h3><p>Society of Behavioral Medicine Annual Meeting</p></div></li>
+      <li><span class="yr">2023</span><div><h3>Accessibility to water sources and the prevalence of childhood diarrhea: a cross-sectional study in Karatu, Tanzania</h3><p>Global Water Alliance</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ HONORS & SERVICE ============ -->
+<section class="block" id="honors">
+  <div class="wrap split">
+    <h2>Honors and service</h2>
+    <div class="two">
+      <div>
+        <h3>Honors</h3>
+        <ul>
+          <li>CROI New Researcher Scholarship<span>2027</span></li>
+          <li>Valedictorian and graduate student commencement speaker<span>Drexel University, 2024</span></li>
+          <li>Common Good Award<span>Drexel University</span></li>
+          <li>Delta Omega<span>Honorary Society in Public Health</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Service</h3>
+        <ul>
+          <li>Peer reviewer<span>JAMA, Journal of Dental Research, Annals of Epidemiology</span></li>
+          <li>Abstract reviewer<span>APHA Annual Meeting 2026</span></li>
+          <li>Session chair<span>IADR General Session 2026</span></li>
+          <li>Research mentor<span>Dental and undergraduate trainees at Penn</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIFE ============ -->
+<section class="block life" id="life">
+  <div class="wrap split">
+    <h2>Beyond the lab</h2>
+    <div class="life-grid">
+      <article class="moment">
+        <div class="ph">
+          <span>Add assets/running.jpg</span>
+          <img src="assets/running.jpg" alt="Anil running" onerror="this.remove()">
+        </div>
+        <h3>Running</h3>
+        <p>Running is how I reset. It gives me time to think away from a screen, and a long run is usually where a stubborn analysis problem finally sorts itself out.</p>
+      </article>
+      <article class="moment">
+        <div class="ph">
+          <span>Add assets/tanzania.jpg</span>
+          <img src="assets/tanzania.jpg" alt="Fieldwork in Karatu, Tanzania" onerror="this.remove()">
+        </div>
+        <h3>Tanzania</h3>
+        <p>I spent three months in Karatu with World Vision, studying how families reached clean water and what that meant for their children's health. It was my first field research, and it still shapes how I think about the people behind every dataset.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="block contact" id="contact">
+  <div class="wrap split">
+    <h2>Contact</h2>
+    <div class="prose">
+      <p class="big">I'm always glad to talk about HIV and oral health research, microbiome data, or collaborations.</p>
+      <div class="links">
+        <a href="mailto:[your-email]@upenn.edu">Email</a>
+        <a href="https://www.linkedin.com/in/[your-handle]" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/[0000-0000-0000-0000]" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/datawanil" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Anil_Kumar_CV.pdf" target="_blank">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Anil Kumar</div></footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+</script>
+</body>
+</html>
