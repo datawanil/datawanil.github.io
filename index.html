@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anil Kumar — Dentist and data analyst, University of Pennsylvania</title>
-<meta name="description" content="Anil Kumar, BDS, MPH. Dentist and data analyst studying HIV, oral health, the microbiome, and aging at the University of Pennsylvania School of Dental Medicine.">
+<title>Anil Kumar — Dentist and Data Analyst, University of Pennsylvania</title>
+<meta name="description" content="Anil Kumar, BDS, MPH. Dentist and data analyst studying HIV, oral health, the microbiome, epigenetic aging, and cognition at the University of Pennsylvania School of Dental Medicine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,8 +14,10 @@
     --surface:#E1EEF1;    /* pale aqua */
     --ink:#13262E;        /* deep petrol ink */
     --muted:#5B6B72;
+    --body:#34454C;
     --teal:#0D6676;       /* blue teal, primary */
-    --rose:#B0843A;       /* antique gold accent */
+    --gold:#B0843A;       /* antique gold accent */
+    --gold-soft:#F5EBDA;
     --line:#D4E0E4;
     --serif:"Newsreader", Georgia, serif;
     --sans:"Figtree", system-ui, sans-serif;
@@ -25,70 +27,108 @@
   body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
-  a:hover{color:var(--rose)}
-  :focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+  a:hover{color:var(--gold)}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 
   /* ---------- nav ---------- */
-  header{position:sticky;top:0;z-index:20;background:rgba(245,248,249,.88);backdrop-filter:blur(10px)}
+  header{position:sticky;top:0;z-index:20;background:rgba(245,248,249,.9);backdrop-filter:blur(10px)}
   nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{font-family:var(--serif);font-size:1.25rem;color:var(--ink);text-decoration:none}
-  .menu{display:flex;gap:30px;list-style:none}
-  .menu a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .menu{display:flex;gap:26px;list-style:none}
+  .menu a{color:var(--muted);text-decoration:none;font-size:.94rem}
   .menu a:hover{color:var(--ink)}
-  .burger{display:none;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer}
+  .burger{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
 
   /* ---------- hero ---------- */
   .hero{padding:72px 0 110px}
   .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:center}
   .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,6.5vw,5.2rem);line-height:1.02;letter-spacing:-.015em}
   .roles{margin:22px 0 28px;font-size:1.1rem;color:var(--teal);font-weight:500}
-  .intro{font-family:var(--serif);font-size:1.28rem;line-height:1.6;color:#34454C;max-width:34em}
+  .intro{font-family:var(--serif);font-size:1.28rem;line-height:1.6;color:var(--body);max-width:34em}
   .actions{display:flex;align-items:center;gap:26px;margin-top:36px}
   .btn{background:var(--teal);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:500;font-size:.95rem}
   .btn:hover{background:var(--ink);color:#fff}
   .portrait{position:relative;justify-self:end;width:100%;max-width:380px}
   .arch{box-shadow:18px 18px 0 var(--surface);position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;background:linear-gradient(170deg,#CBE2E7,#4F93A0)}
-  .arch img{width:100%;height:100%;object-fit:cover}
+  .arch img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 30%}
   .arch .fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:4rem;font-weight:300;color:#fff}
   .portrait p{position:relative;margin-top:30px;font-size:.88rem;color:var(--muted);text-align:right}
-
   .hero-grid > *{animation:rise .9s ease both}
   .hero-grid > .portrait{animation-delay:.15s}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.hero-grid > *{animation:none}html{scroll-behavior:auto}}
 
   /* ---------- sections ---------- */
   section.block{padding:88px 0;border-top:1px solid var(--line)}
   .split{display:grid;grid-template-columns:220px 1fr;gap:48px}
+  .split > *{min-width:0}
   .split > h2{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.2;position:sticky;top:96px;align-self:start}
-  .prose p{max-width:38em;margin-bottom:1.1em;color:#34454C}
+  .prose p{max-width:38em;margin-bottom:1.1em;color:var(--body)}
   .prose p.big{font-family:var(--serif);font-size:1.45rem;line-height:1.5;color:var(--ink)}
 
-  /* focus areas */
+  /* about: focus areas */
   .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
   .areas h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:8px;padding-top:16px;border-top:2px solid var(--teal)}
   .areas p{font-size:.95rem;color:var(--muted)}
 
-  /* journey timeline */
-  .journey{list-style:none;position:relative}
-  .journey::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--line)}
-  .journey li{position:relative;padding:0 0 34px 34px}
-  .journey li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--teal)}
-  .journey li.next::before{border-style:dashed;border-color:var(--rose)}
-  .journey .when{font-size:.88rem;color:var(--teal);font-weight:500}
-  .journey h3{font-family:var(--serif);font-weight:500;font-size:1.22rem;margin:2px 0 4px}
-  .journey p{color:var(--muted);font-size:.96rem;max-width:40em}
+  /* ---------- journey: two tracks ---------- */
+  .legend{display:flex;gap:26px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);margin-bottom:26px}
+  .legend span{display:inline-flex;align-items:center;gap:9px}
+  .legend i{display:inline-block;width:28px;height:6px;border-radius:999px;background:var(--teal)}
+  .legend i.alt{height:0;border-top:2px dotted var(--gold);background:none;position:relative}
+  .legend i.alt::after{content:"";position:absolute;right:-2px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+  .track{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+  .era{display:flex;flex-direction:column;min-width:0}
+  .side{position:relative;height:132px;display:flex;align-items:flex-end;padding-right:12px}
+  .along{position:relative;margin-bottom:26px;background:#fff;border:1px solid #EADCC2;border-left:3px solid var(--gold);border-radius:10px;padding:9px 12px 10px;width:100%}
+  .along .when{color:#8A6224}
+  .along h4{font-family:var(--serif);font-weight:500;font-size:1.02rem;line-height:1.25}
+  .along p{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:2px}
+  .side.has::after{content:"";position:absolute;left:var(--at);bottom:-6px;height:32px;border-left:2px dotted var(--gold)}
+  .bar{position:relative;height:10px;margin-right:4px;border-radius:999px;background:var(--teal)}
+  .era:nth-child(2) .bar{background:#1C7484}
+  .era:nth-child(3) .bar{background:#0D6676}
+  .era.now .bar{margin-right:0;border-radius:999px 0 0 999px;background:linear-gradient(90deg,var(--teal) 65%,rgba(13,102,118,.12))}
+  .bar .mark{position:absolute;left:var(--at);top:50%;width:16px;height:16px;margin:-8px 0 0 -7px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+  .era-text{padding:20px 18px 0 0}
+  .when{display:block;font-size:.84rem;font-weight:500;color:var(--teal)}
+  .era-text h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;line-height:1.3;margin:3px 0 6px}
+  .era-text p{font-size:.9rem;color:var(--muted)}
+  .era.now .era-text .when::after{content:"Current";margin-left:8px;font-size:.72rem;font-weight:600;color:#fff;background:var(--teal);border-radius:999px;padding:1px 8px;vertical-align:1px}
 
-  /* research list */
-  .projects{list-style:none}
-  .projects li{display:grid;grid-template-columns:1fr 150px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
-  .projects li:first-child{padding-top:0}
-  .projects h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:4px}
-  .projects p{color:var(--muted);font-size:.96rem;max-width:40em}
-  .projects .status{font-size:.86rem;color:var(--teal);text-align:right;padding-top:5px}
+  /* ---------- research wheel ---------- */
+  .wheel-layout{display:grid;grid-template-columns:500px 1fr;gap:36px;align-items:center}
+  .wheel{position:relative;width:500px;height:500px;--r:206px}
+  .wheel::before{content:"";position:absolute;inset:44px;border-radius:50%;border:1px dashed #B9CFD5}
+  .ring{position:absolute;inset:0;transform:rotate(var(--rot,0deg));transition:transform 1s cubic-bezier(.6,.05,.25,1)}
+  .node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc((var(--a) + var(--rot,0deg)) * -1));transition:transform 1s cubic-bezier(.6,.05,.25,1),background .3s,color .3s,border-color .3s;
+        max-width:104px;padding:6px 9px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.8rem;font-weight:500;line-height:1.25;text-align:center;cursor:pointer}
+  .node:hover{border-color:var(--teal);color:var(--teal)}
+  .node[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 0 0 5px rgba(13,102,118,.14)}
+  .hub{position:absolute;left:50%;top:50%;width:176px;height:176px;margin:-88px 0 0 -88px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;padding:22px}
+  .hub span{font-family:var(--serif);font-size:1.25rem;line-height:1.2;color:var(--ink)}
+  .hub small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--muted);margin-bottom:6px}
+  .pointer{position:absolute;left:50%;top:6px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:9px solid var(--gold)}
+  .panel{border-left:2px solid var(--teal);padding:4px 0 4px 24px;min-height:220px}
+  .panel .kicker{font-size:.82rem;color:var(--muted)}
+  .panel h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.2;margin:4px 0 12px}
+  .panel p{color:var(--body);font-size:.98rem}
+  .panel .studies{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .panel .studies span{font-size:.78rem;font-weight:500;background:var(--surface);color:var(--teal);border-radius:999px;padding:3px 11px}
+  .chipnav{display:none;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .chipnav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:.84rem;cursor:pointer;color:var(--ink)}
+  .chipnav button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .hint{font-size:.84rem;color:var(--muted);margin-top:18px}
 
-  /* publications */
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .skills h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;padding-top:14px;border-top:2px solid var(--teal);margin-bottom:14px}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+  .chips li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;font-size:.95rem;color:var(--ink)}
+  .chips li small{display:block;font-weight:400;font-size:.74rem;color:var(--muted)}
+
+  /* ---------- publications ---------- */
   .group{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15rem;color:var(--muted);margin:0 0 6px}
   .group + .pubs{margin-bottom:44px}
   .pubs{list-style:none}
@@ -99,39 +139,98 @@
   .pubs .au{font-size:.9rem;color:#43545B;margin-top:6px}
   .pubs .au b{color:var(--teal);font-weight:600}
   .pubs .src{font-size:.88rem;color:var(--muted);margin-top:2px}
-  .tag{display:inline-block;font-size:.76rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--teal);margin-left:8px;vertical-align:2px}
-  .tag.rose{background:#F5EBDA;color:#8A6224}
+  .tag{display:inline-block;font-size:.76rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--surface);color:var(--teal);margin-left:8px;vertical-align:2px;font-family:var(--sans)}
+  .tag.gold{background:var(--gold-soft);color:#8A6224}
 
-  /* talks */
+  /* ---------- conferences ---------- */
   .talks{list-style:none}
   .talks li{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
   .talks .yr{font-family:var(--serif);font-size:1.2rem;color:var(--teal)}
   .talks h3{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.4}
   .talks p{font-size:.9rem;color:var(--muted);margin-top:3px}
 
-  /* life */
-  .life{background:var(--surface);border-top:0}
-  .life-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
-  .moment .ph{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#C6DEE4,#45899A)}
-  .moment .ph img{width:100%;height:100%;object-fit:cover}
-  .moment .ph span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-style:italic;font-size:1.1rem}
-  .moment h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:18px 0 6px}
-  .moment p{color:#36474E;max-width:32em}
-
-  /* honors & service */
+  /* ---------- honors & service ---------- */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .two h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-bottom:10px}
   .two ul{list-style:none}
   .two li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.96rem}
   .two li span{display:block;color:var(--muted);font-size:.88rem}
 
-  /* contact */
+  /* ---------- life in frames ---------- */
+  section.frames{background:var(--ink);color:#DCE7EA;border-top:0}
+  .frames .split > h2{color:#fff}
+  .frames .prose p{color:#AFC3C8}
+  .frames .prose p.big{color:#fff}
+  .tabs{display:flex;gap:6px;margin:30px 0 26px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .tabs button{background:none;border:0;color:#9DB4BA;padding:10px 16px 12px;cursor:pointer;font-weight:500;font-size:.98rem;position:relative}
+  .tabs button:hover{color:#fff}
+  .tabs button[aria-selected="true"]{color:#fff}
+  .tabs button[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--gold)}
+  .tabs button small{color:#7F979E;font-size:.78rem;margin-left:6px}
+  [role="tabpanel"]{animation:fade .5s ease}
+  [role="tabpanel"][hidden]{display:none}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .photos figure{position:relative;margin:0;cursor:zoom-in}
+  .photos .ph{position:relative;overflow:hidden;border-radius:12px;background:#1E3640;height:100%}
+  .photos img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .photos figure:hover img,.photos figure:focus-visible img{transform:scale(1.04)}
+
+  /* conferences mosaic */
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:12px}
+  .mosaic figure:first-child{grid-column:span 2;grid-row:span 2}
+  .mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-size:.82rem;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(10,22,28,.82));border-radius:0 0 12px 12px}
+
+  /* running trio with race bibs */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .trio figure{aspect-ratio:3/4}
+  .bib{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;color:var(--ink);border-radius:8px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);
+       background-image:radial-gradient(circle at 10px 9px,var(--ink) 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 10px) 9px,var(--ink) 2.5px,transparent 3px)}
+  .bib small{display:block;font-size:.68rem;font-weight:600;color:var(--gold);letter-spacing:.04em}
+  .bib b{font-family:var(--serif);font-weight:500;font-size:1.08rem;line-height:1.2}
+
+  /* moments filmstrip */
+  .film{position:relative;background:#0B1A20;border-radius:14px;padding:26px 0}
+  .film::before,.film::after{content:"";position:absolute;left:14px;right:14px;height:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 12px,transparent 12px 26px);border-radius:2px}
+  .film::before{top:9px}.film::after{bottom:9px}
+  .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{flex:0 0 250px;scroll-snap-align:start}
+  .strip{align-items:flex-start}
+  .strip .ph{height:auto;aspect-ratio:4/5;border-radius:6px}
+  .strip figcaption{font-size:.84rem;line-height:1.4;color:#C3D4D8;padding:10px 2px 0;min-height:62px}
+  .film-controls{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+  .film-controls button,.lb-bar button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;cursor:pointer;padding:6px 16px}
+  .film-controls button{font-size:1.3rem;line-height:1;padding:5px 15px 8px}
+  .film-controls button:hover,.lb-bar button:hover{background:rgba(255,255,255,.24)}
+
+  /* lightbox */
+  .lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto;color:#fff}
+  .lightbox::backdrop{background:rgba(8,18,23,.94)}
+  .lightbox img{max-width:94vw;max-height:78vh;border-radius:10px;display:block;margin:0 auto}
+  .lb-cap{text-align:center;font-size:.95rem;margin:12px auto 0;max-width:640px;color:#E3ECEE;min-height:1.3em}
+  .lb-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+  .lb-bar .arrow{font-size:1.35rem;line-height:1;padding:4px 14px 7px}
+  .lb-count{font-size:.85rem;color:#9DB4BA;min-width:56px;text-align:center}
+
+  /* ---------- contact ---------- */
   .contact .prose p.big{max-width:22em}
   .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
   .links a{font-weight:500}
   footer{padding:40px 0 56px;color:var(--muted);font-size:.86rem}
 
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-grid > *,[role="tabpanel"]{animation:none}
+    .ring,.node,.photos img{transition:none}
+  }
+
   /* ---------- responsive ---------- */
+  @media (max-width:1060px){
+    .menu{gap:18px}
+    .wheel-layout{grid-template-columns:1fr}
+    .wheel{margin:0 auto}
+  }
   @media (max-width:900px){
     .hero{padding:40px 0 80px}
     .hero-grid{grid-template-columns:1fr;gap:56px}
@@ -139,13 +238,36 @@
     .portrait p{text-align:left}
     .split{grid-template-columns:1fr;gap:24px}
     .split > h2{position:static}
-    .areas,.life-grid,.two{grid-template-columns:1fr}
-    .projects li{grid-template-columns:1fr;gap:6px}
-    .projects .status{text-align:left;padding-top:0}
+    .areas,.two,.skills{grid-template-columns:1fr}
     .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0}
     .menu.open{display:flex}
     .menu a{display:block;padding:12px 28px}
     .burger{display:block}
+
+    /* journey goes vertical */
+    .track{grid-template-columns:1fr}
+    .era{position:relative;padding:0 0 30px 30px;border-left:4px solid var(--teal);margin-left:6px}
+    .era.now{border-image:linear-gradient(var(--teal) 60%,rgba(13,102,118,.1)) 1}
+    .era::before{content:"";position:absolute;left:-11px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--teal)}
+    .bar{display:none}
+    .era-text{order:1;padding:0}
+    .side{order:2;height:auto;padding:12px 0 0 0}
+    .side:not(.has){display:none}
+    .side.has::after{display:none}
+    .along{margin:0;position:relative}
+    .along::before{content:"";position:absolute;left:-33px;top:50%;width:30px;border-top:2px dotted var(--gold)}
+
+    .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+    .trio{grid-template-columns:1fr;max-width:360px}
+    .strip figure{flex-basis:210px}
+    .tabs{gap:0}
+    .tabs button{padding:10px 10px 12px;font-size:.92rem}
+    .tabs button small{margin-left:4px}
+  }
+  @media (max-width:560px){
+    .wheel{display:none}
+    .wheel-layout{gap:0}
+    .chipnav{display:flex}
   }
 </style>
 </head>
@@ -157,10 +279,12 @@
     <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="menu" id="menu">
       <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
       <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#talks">Talks</a></li>
-      <li><a href="#life">Life</a></li>
+      <li><a href="#conferences">Conferences</a></li>
+      <li><a href="#frames">Photos</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -183,8 +307,7 @@
     <figure class="portrait">
       <div class="arch">
         <span class="fallback" aria-hidden="true">AK</span>
-        <!-- Upload your photo to assets/headshot.jpg and it appears here automatically -->
-        <img src="assets/headshot.jpg" alt="Portrait of Anil Kumar" onerror="this.remove()">
+        <img data-photo="p1" alt="Portrait of Anil Kumar">
       </div>
       <p>Philadelphia, Pennsylvania</p>
     </figure>
@@ -199,14 +322,13 @@
       <p class="big">I care about careful methods, clear writing, and research that stays close to the people it describes.</p>
       <p>My path started in the dental clinic, moved through fieldwork in Tanzania, and led to an MPH in epidemiology at Drexel University, where I graduated as valedictorian. Since 2024 I've been a research specialist in the Coker Lab at the University of Pennsylvania School of Dental Medicine.</p>
       <p>Day to day, I build the lab's REDCap databases, manage study data moving between Nigeria and five U.S. institutions, run the statistical analyses, and help turn the results into papers, grants, and talks. I also mentor dental and undergraduate students starting out in research.</p>
-
       <div class="areas">
         <div>
-          <h3>HIV and oral health</h3>
+          <h3>HIV and Oral Health</h3>
           <p>Oral HPV, dental disease, and immune markers in mothers and youth with and without HIV.</p>
         </div>
         <div>
-          <h3>Microbiome and aging</h3>
+          <h3>Microbiome and Aging</h3>
           <p>How the oral and gut microbiome relate to epigenetic aging and cognition in people living with HIV.</p>
         </div>
         <div>
@@ -222,14 +344,62 @@
 <section class="block" id="journey">
   <div class="wrap split">
     <h2>Journey</h2>
-    <ol class="journey">
-      <li><span class="when">Dental school</span><h3>Bachelor of Dental Surgery</h3><p>Clinical training that still shapes how I read a dataset: every row is a patient.</p></li>
-      <li><span class="when">Karatu, Tanzania</span><h3>Field research with World Vision</h3><p>Three months studying household water access and childhood diarrhea.</p></li>
-      <li><span class="when">2022 to 2024, Philadelphia</span><h3>MPH in Epidemiology, Drexel University</h3><p>Biostatistics minor, with PhD-level coursework in causal inference and advanced GIS. Research on urban health, Alzheimer's disease, and gentrification at the Urban Health Collaborative.</p></li>
-      <li><span class="when">2024 to now</span><h3>Research Specialist, Coker Lab, Penn Dental Medicine</h3><p>Began as a clinical research coordinator; now lead analyst across the lab's HIV studies.</p></li>
-      <li><span class="when">2025</span><h3>MBL STAMPS, Woods Hole</h3><p>Intensive course on analyzing microbial population structures.</p></li>
-      <li class="next"><span class="when">Next</span><h3>Doctoral training in epidemiology</h3><p>Building on causal methods for HIV, oral health, and aging.</p></li>
-    </ol>
+    <div>
+      <div class="legend" aria-hidden="true">
+        <span><i></i>Main Path</span>
+        <span><i class="alt"></i>Along the Way</span>
+      </div>
+      <ol class="track">
+        <li class="era">
+          <div class="side"></div>
+          <div class="bar"></div>
+          <div class="era-text">
+            <span class="when">2014 to 2019</span>
+            <h3>Dental School</h3>
+            <p>Bachelor of Dental Surgery, Rajiv Gandhi University of Health Sciences, Bangalore. Clinical training that still shapes how I read a dataset: every row is a patient.</p>
+          </div>
+        </li>
+        <li class="era">
+          <div class="side"></div>
+          <div class="bar"></div>
+          <div class="era-text">
+            <span class="when">2019 to 2022</span>
+            <h3>Clinical Dentistry and Medical Writing</h3>
+            <p>Practiced as a dentist in Bangalore, then worked as a medical writer as I moved toward research.</p>
+          </div>
+        </li>
+        <li class="era">
+          <div class="side has" style="--at:41%">
+            <div class="along">
+              <span class="when">June to September 2023</span>
+              <h4>Karatu, Tanzania</h4>
+              <p>Field research with World Vision on water access and childhood diarrhea.</p>
+            </div>
+          </div>
+          <div class="bar"><span class="mark" style="--at:41%"></span></div>
+          <div class="era-text">
+            <span class="when">2022 to 2024, Philadelphia</span>
+            <h3>MPH in Epidemiology, Drexel University</h3>
+            <p>Biostatistics minor, with PhD-level coursework in causal inference and advanced GIS. Research on urban health, Alzheimer's disease, and gentrification at the Urban Health Collaborative.</p>
+          </div>
+        </li>
+        <li class="era now">
+          <div class="side has" style="--at:31%">
+            <div class="along">
+              <span class="when">July 2025</span>
+              <h4>MBL STAMPS, Woods Hole</h4>
+              <p>Intensive course on analyzing microbial population structures.</p>
+            </div>
+          </div>
+          <div class="bar"><span class="mark" style="--at:31%"></span></div>
+          <div class="era-text">
+            <span class="when">2024 to now</span>
+            <h3>Research Specialist, Coker Lab, Penn Dental Medicine</h3>
+            <p>Began as a clinical research coordinator; now lead analyst across the lab's HIV studies.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -237,13 +407,45 @@
 <section class="block" id="research">
   <div class="wrap split">
     <h2>Research</h2>
-    <ul class="projects">
-      <li><div><h3>HOMINY: oral HPV in Nigerian mothers and youth</h3><p>A cohort of 1,075 participants followed over four visits. I lead the analyses of oral HPV prevalence, persistence, and clearance by HIV status, including mother and child sharing of HPV types and gaps in vaccine coverage.</p></div><span class="status">Published and in preprint</span></li>
-      <li><div><h3>uBLOoM: the oral microbiome and the adolescent brain</h3><p>Oral microbiome signatures in adolescents with and without perinatally acquired HIV, and how they relate to cognitive performance and epigenetic aging.</p></div><span class="status">Under review, CROI 2027</span></li>
-      <li><div><h3>iHOME: aging, cognition, and the gut and mouth</h3><p>Epigenetic clocks, cognitive testing, and saliva and stool microbiome data in adults living with HIV. Preliminary data for a new grant proposal.</p></div><span class="status">Active</span></li>
-      <li><div><h3>Cytokines across HIV exposure groups</h3><p>Plasma and salivary cytokine profiles in children, tracked over time by HIV and HPV status.</p></div><span class="status">Preprint</span></li>
-      <li><div><h3>Clinical dentistry at Penn</h3><p>Analyses for endodontic microsurgery outcomes and dental implant stability with Penn Dental faculty.</p></div><span class="status">Accepted and ongoing</span></li>
-    </ul>
+    <div>
+      <div class="prose"><p class="big">One question runs through my work: how do chronic conditions shape health from the mouth to the brain?</p></div>
+      <div class="chipnav" role="group" aria-label="Research topics"></div>
+      <div class="wheel-layout">
+        <div class="wheel" role="group" aria-label="Research topics wheel">
+          <span class="pointer" aria-hidden="true"></span>
+          <div class="ring"></div>
+          <div class="hub" aria-hidden="true"><div><small>Research area</small><span class="hub-name"></span></div></div>
+        </div>
+        <div class="panel" aria-live="polite">
+          <span class="kicker"></span>
+          <h3></h3>
+          <p></p>
+          <div class="studies"></div>
+        </div>
+      </div>
+      <p class="hint">Select a topic to explore it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="block" id="skills">
+  <div class="wrap split">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Statistics and Programming</h3>
+        <ul class="chips"><li>R</li><li>SAS</li><li>SPSS</li><li>Python</li></ul>
+      </div>
+      <div>
+        <h3>Spatial and Visualization</h3>
+        <ul class="chips"><li>GIS</li><li>Tableau</li><li>Canva</li></ul>
+      </div>
+      <div>
+        <h3>Data Collection and Qualitative</h3>
+        <ul class="chips"><li>REDCap</li><li>NVivo</li><li>CANVAS<small>Street View virtual audits</small></li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -252,7 +454,7 @@
   <div class="wrap split">
     <h2>Publications</h2>
     <div>
-      <p class="group">Published and accepted</p>
+      <p class="group">Published</p>
       <ul class="pubs">
         <li>
           <h3><a href="https://doi.org/10.1097/INF.0000000000005305" target="_blank" rel="noopener">Epigenetic age acceleration, neurocognition and oral health in Nigerian adolescents with and without HIV</a></h3>
@@ -265,14 +467,14 @@
           <p class="src"><em>BMC Public Health</em>, 2026; 26: 3458</p>
         </li>
         <li>
-          <h3>Oral and systemic immune phenotype stratification reveals heterogeneity in immune–microbiome associations in children across perinatal HIV exposure groups <span class="tag">Accepted</span></h3>
+          <h3><a href="https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1964293/abstract" target="_blank" rel="noopener">Oral and systemic immune phenotype stratification reveals heterogeneity in immune–microbiome associations in children across perinatal HIV exposure groups</a></h3>
           <p class="au">Abulude IJ, Ilada A, Mann AE, Singh S, Fitzgerald-Bocarsly P, Osagie E, Akhigbe P, Okoh-Aihe P, <b>Kumar A</b>, Obuekwe O, Richards V, Coker M</p>
-          <p class="src"><em>Frontiers in Immunology</em></p>
+          <p class="src"><em>Frontiers in Immunology</em>, 2026</p>
         </li>
         <li>
-          <h3>Cortical bone regeneration and periradicular healing following endodontic microsurgery grafted with leukocyte and platelet-rich fibrin (L-PRF): one-year evaluation with cone beam computed tomography <span class="tag">Accepted</span></h3>
-          <p class="au">Grinsell A, Karabucak B, Kohli MR, <b>Kumar A</b>, Kratchman S</p>
-          <p class="src"><em>Journal of Endodontics</em></p>
+          <h3><a href="https://www.jendodon.com/article/S0099-2399(26)00622-9/fulltext" target="_blank" rel="noopener">Cortical bone regeneration and periradicular healing following endodontic microsurgery grafted with leukocyte and platelet-rich fibrin (L-PRF): one year evaluation with cone beam computed tomography</a></h3>
+          <p class="au">Grinsell AJ, Kratchman SI, <b>Kumar A</b>, Kohli MR, Karabucak B</p>
+          <p class="src"><em>Journal of Endodontics</em>, 2026, articles in press</p>
         </li>
         <li>
           <h3><a href="https://doi.org/10.1007/s40615-025-02735-9" target="_blank" rel="noopener">Gentrification and fear of displacement: a quantitative study of older Black and white US adults</a></h3>
@@ -281,7 +483,7 @@
         </li>
       </ul>
 
-      <p class="group">Preprints and under review</p>
+      <p class="group">Preprints and Under Review</p>
       <ul class="pubs">
         <li>
           <h3><a href="https://doi.org/10.64898/2026.11.05.26367373" target="_blank" rel="noopener">Natural history of oral human papillomavirus in Nigerian mothers and youth with and without HIV: a prospective cohort study</a></h3>
@@ -303,18 +505,18 @@
   </div>
 </section>
 
-<!-- ============ TALKS ============ -->
-<section class="block" id="talks">
+<!-- ============ CONFERENCES ============ -->
+<section class="block" id="conferences">
   <div class="wrap split">
-    <h2>Talks</h2>
+    <h2>Conferences</h2>
     <ul class="talks">
-      <li><span class="yr">2027</span><div><h3>Oral microbiome signatures and cognition in adolescents with perinatally acquired HIV in Nigeria <span class="tag rose">Science Spotlight</span></h3><p>Conference on Retroviruses and Opportunistic Infections (CROI). New Researcher Scholarship recipient.</p></div></li>
-      <li><span class="yr">2026</span><div><h3>Oral–brain–aging axis in adolescents with and without perinatal HIV</h3><p>AADOCR Annual Meeting</p></div></li>
-      <li><span class="yr">2026</span><div><h3>Distinct gut and oral microbial structures of biologic aging and cognitive function in adults with and without HIV</h3><p>Penn–CHOP Microbiome Symposium</p></div></li>
-      <li><span class="yr">2026</span><div><h3>Epigenetic age acceleration is not mirrored by cognitive performance in people with and without HIV</h3><p>Penn Center for AIDS Research (CFAR)</p></div></li>
-      <li><span class="yr">2026</span><div><h3>Interplay of factors associated with oral HPV by HIV status <span class="tag rose">Oral presentation</span></h3><p>IADR General Session. Also served as session chair.</p></div></li>
-      <li><span class="yr">2025</span><div><h3>Neighborhood physical disorder and prevalence of Alzheimer's disease across five urban regions</h3><p>Society of Behavioral Medicine Annual Meeting</p></div></li>
-      <li><span class="yr">2023</span><div><h3>Accessibility to water sources and the prevalence of childhood diarrhea: a cross-sectional study in Karatu, Tanzania</h3><p>Global Water Alliance</p></div></li>
+      <li><span class="yr">2027</span><div><h3>Oral microbiome signatures and cognition in adolescents with perinatally acquired HIV in Nigeria <span class="tag gold">Science Spotlight</span></h3><p>Conference on Retroviruses and Opportunistic Infections (CROI), San Diego. Presenting author and New Researcher Scholarship recipient.</p></div></li>
+      <li><span class="yr">2027</span><div><h3>Oral–brain–aging axis in adolescents with and without perinatal HIV</h3><p>AADOCR Annual Meeting</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Distinct gut and oral microbial structures of biologic aging and cognitive function in adults with and without HIV</h3><p>Penn–CHOP Microbiome Program</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Epigenetic age acceleration is not mirrored by cognitive performance in people with and without HIV</h3><p>Penn Center for AIDS Research (CFAR) Symposium</p></div></li>
+      <li><span class="yr">2026</span><div><h3>Interplay of factors associated with oral HPV by HIV status <span class="tag gold">Oral presentation</span></h3><p>IADR/AADOCR/CADR General Session, San Diego. Also served as session chair.</p></div></li>
+      <li><span class="yr">2025</span><div><h3>Neighborhood physical disorder and prevalence of Alzheimer's disease across five urban regions</h3><p>Society of Behavioral Medicine Annual Meeting, San Francisco</p></div></li>
+      <li><span class="yr">2023</span><div><h3>Accessibility to water sources and the prevalence of childhood diarrhea: a cross-sectional study in Karatu, Tanzania <span class="tag gold">Best Student Poster</span></h3><p>16th Global Water Alliance Conference, Philadelphia</p></div></li>
     </ul>
   </div>
 </section>
@@ -322,7 +524,7 @@
 <!-- ============ HONORS & SERVICE ============ -->
 <section class="block" id="honors">
   <div class="wrap split">
-    <h2>Honors and service</h2>
+    <h2>Honors and Service</h2>
     <div class="two">
       <div>
         <h3>Honors</h3>
@@ -346,27 +548,62 @@
   </div>
 </section>
 
-<!-- ============ LIFE ============ -->
-<section class="block life" id="life">
+<!-- ============ LIFE IN FRAMES ============
+     Photos can sit in the main folder or in an assets/ folder, as .jpg, .jpeg or .png.
+     To change a caption, edit the text inside <figcaption> (or the race name inside <b> for running).
+-->
+<section class="block frames" id="frames">
   <div class="wrap split">
-    <h2>Beyond the lab</h2>
-    <div class="life-grid">
-      <article class="moment">
-        <div class="ph">
-          <span>Add assets/running.jpg</span>
-          <img src="assets/running.jpg" alt="Anil running" onerror="this.remove()">
+    <h2>Life in Frames</h2>
+    <div>
+      <div class="prose">
+        <p class="big">The conferences, the miles, and the people along the way.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Photo collections">
+        <button role="tab" id="tab-conf" aria-controls="panel-conf" aria-selected="true">Conferences<small></small></button>
+        <button role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" tabindex="-1">Running<small></small></button>
+        <button role="tab" id="tab-moments" aria-controls="panel-moments" aria-selected="false" tabindex="-1">Moments<small></small></button>
+      </div>
+
+      <div role="tabpanel" id="panel-conf" aria-labelledby="tab-conf">
+        <div class="mosaic photos">
+          <figure><div class="ph"><img data-photo="con5" alt="The team at the IADR General Session"></div><figcaption>The fun team at the IADR General Session, San Diego, 2026</figcaption></figure>
+          <figure><div class="ph"><img data-photo="con2" alt="Session chairs at IADR"></div><figcaption>Session chairs at the IADR General Session, San Diego, March 2026</figcaption></figure>
+          <figure><div class="ph"><img data-photo="con4" alt="Chairing a session at IADR"></div><figcaption>Chairing a session at IADR, San Diego, March 2026</figcaption></figure>
+          <figure><div class="ph"><img data-photo="con3" alt="Presenting a poster at the Penn CFAR Symposium"></div><figcaption>Penn CFAR Symposium, Penn Medicine, October 2026</figcaption></figure>
+          <figure><div class="ph"><img data-photo="con1" alt="Presenting at the Society of Behavioral Medicine"></div><figcaption>Society of Behavioral Medicine, San Francisco, March 2025</figcaption></figure>
+          <figure><div class="ph"><img data-photo="con6" alt="Presenting at the Global Water Alliance Conference"></div><figcaption>Global Water Alliance Conference, Philadelphia, October 2023</figcaption></figure>
         </div>
-        <h3>Running</h3>
-        <p>Running is how I reset. It gives me time to think away from a screen, and a long run is usually where a stubborn analysis problem finally sorts itself out.</p>
-      </article>
-      <article class="moment">
-        <div class="ph">
-          <span>Add assets/tanzania.jpg</span>
-          <img src="assets/tanzania.jpg" alt="Fieldwork in Karatu, Tanzania" onerror="this.remove()">
+      </div>
+
+      <div role="tabpanel" id="panel-run" aria-labelledby="tab-run" hidden>
+        <div class="trio photos">
+          <figure data-caption="Philly Ring It On"><div class="ph"><img data-photo="run1" alt="Anil at the Philly Ring It On race"><span class="bib"><small>RACE 01</small><b>Philly Ring It On</b></span></div></figure>
+          <figure data-caption="Philadelphia Distance Run"><div class="ph"><img data-photo="run2" alt="Anil at the Philadelphia Distance Run"><span class="bib"><small>RACE 02</small><b>Philadelphia Distance Run</b></span></div></figure>
+          <figure data-caption="Rocky Run"><div class="ph"><img data-photo="run3" alt="Anil at the Rocky Run"><span class="bib"><small>RACE 03</small><b>Rocky Run</b></span></div></figure>
         </div>
-        <h3>Tanzania</h3>
-        <p>I spent three months in Karatu with World Vision, studying how families reached clean water and what that meant for their children's health. It was my first field research, and it still shapes how I think about the people behind every dataset.</p>
-      </article>
+      </div>
+
+      <div role="tabpanel" id="panel-moments" aria-labelledby="tab-moments" hidden>
+        <div class="film">
+          <div class="strip photos">
+            <figure><div class="ph"><img data-photo="m14" alt="Dental school award"></div><figcaption>Dental school highlight: Best Outgoing Student, with the highest marks in Conservative Dentistry and Endodontics</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m7" alt="Addressing the World Vision team"></div><figcaption>Addressing the World Vision team in Karatu, Tanzania</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m11" alt="The Tanzania team on a hike"></div><figcaption>Friends for life: the Tanzania team on a hike</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m3" alt="Anil with a giraffe in Tanzania"></div><figcaption>My non-human colleagues in Tanzania. Very tall, excellent posture, zero interest in my regression models.</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m1" alt="Speaking at Drexel commencement"></div><figcaption>Graduate student commencement speaker, Drexel University, June 2024</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m4" alt="Receiving the Drexel Common Good Award"></div><figcaption>Receiving the Drexel Common Good Award</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m2" alt="With Dr. Gina Lovasi"></div><figcaption>With my dean and mentor, Dr. Gina Lovasi</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m6" alt="Friends on Martha's Vineyard"></div><figcaption>A day out from MBL with friends on Martha's Vineyard</figcaption></figure>
+            <figure><div class="ph"><img data-photo="m5" alt="With Dr. Modupe Coker"></div><figcaption>Work hard, play hard, with my mentor Dr. Modupe Coker</figcaption></figure>
+          </div>
+        </div>
+        <div class="film-controls">
+          <button type="button" class="film-prev" aria-label="Scroll photos back">‹</button>
+          <button type="button" class="film-next" aria-label="Scroll photos forward">›</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -378,11 +615,11 @@
     <div class="prose">
       <p class="big">I'm always glad to talk about HIV and oral health research, microbiome data, or collaborations.</p>
       <div class="links">
-        <a href="mailto:[your-email]@upenn.edu">Email</a>
-        <a href="https://www.linkedin.com/in/[your-handle]" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://orcid.org/[0000-0000-0000-0000]" target="_blank" rel="noopener">ORCID</a>
+        <a href="mailto:anilk28@upenn.edu">anilk28@upenn.edu</a>
+        <a href="https://www.linkedin.com/in/anilk2810/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0001-4850-0704" target="_blank" rel="noopener">ORCID</a>
         <a href="https://github.com/datawanil" target="_blank" rel="noopener">GitHub</a>
-        <a href="assets/Anil_Kumar_CV.pdf" target="_blank">Download CV</a>
+        <a href="Kumar%20CV.pdf" target="_blank">Download my CV</a>
       </div>
     </div>
   </div>
@@ -390,16 +627,167 @@
 
 </main>
 
+<dialog class="lightbox" aria-label="Photo viewer">
+  <img alt="">
+  <p class="lb-cap"></p>
+  <div class="lb-bar">
+    <button type="button" class="arrow lb-prev" aria-label="Previous photo">‹</button>
+    <span class="lb-count"></span>
+    <button type="button" class="arrow lb-next" aria-label="Next photo">›</button>
+    <button type="button" class="lb-close">Close</button>
+  </div>
+</dialog>
+
 <footer><div class="wrap">© <span id="yr"></span> Anil Kumar</div></footer>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- mobile menu ---------- */
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
-  burger.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-  });
+  burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  /* ---------- research wheel ---------- */
+  const TOPICS = [
+    { name: 'HIV', text: 'The thread through most of my work: how perinatally acquired and adult HIV shape oral, immune, aging, and brain health in cohorts in Nigeria and the United States.', studies: ['HOMINY', 'uBLOoM', 'iHOME'] },
+    { name: 'Oral HPV', text: 'Prevalence, acquisition, persistence, and clearance of oral HPV in 1,075 Nigerian mothers and youth followed over four visits, including how many infections current vaccines would prevent.', studies: ['HOMINY'] },
+    { name: 'Cytokines and Immunology', text: 'Salivary and plasma cytokine profiles across HIV exposure groups, and how immune phenotypes relate to the oral microbiome and dental caries in children.', studies: ['HOMINY', 'Frontiers in Immunology 2026'] },
+    { name: 'Epigenetic Aging', text: 'DNA methylation clocks such as Skin & Blood and DunedinPACE, used to ask whether HIV speeds up biological aging in adolescents and adults.', studies: ['uBLOoM', 'iHOME', 'MIND-AGE'] },
+    { name: 'Neurocognition', text: 'Cognitive performance in adolescents with perinatally acquired HIV and in adults, analyzed alongside epigenetic aging and the microbiome rather than in isolation.', studies: ['uBLOoM', 'iHOME'] },
+    { name: 'Oral and Gut Microbiome', text: 'Saliva and stool microbiome analysis: diversity, community structure, and differential abundance, and how microbial signatures track with HIV, aging, and cognition.', studies: ['uBLOoM', 'iHOME', 'MBL STAMPS'] },
+    { name: 'Endodontics and Periodontics', text: 'Lead statistician for clinical studies at Penn Dental Medicine, including bone healing after endodontic microsurgery grafted with L-PRF.', studies: ['Journal of Endodontics 2026'] },
+    { name: "Alzheimer's Disease", text: "Neighborhood physical disorder and the prevalence of Alzheimer's disease across five U.S. urban regions, using virtual street audits.", studies: ['Urban Health Collaborative', 'SBM 2025'] },
+    { name: 'Urban Health and Housing', text: 'Gentrification and fear of displacement among older adults, and how federal block grants reach colonias along the U.S.–Mexico border.', studies: ['Urban Health Collaborative'] },
+    { name: 'Cardiovascular Disease', text: 'Residential stability and the risk of myocardial infarction in the REGARDS cohort, using time-to-event analysis.', studies: ['REGARDS'] },
+    { name: 'Global Health', text: 'Water access and childhood diarrhea in Karatu, Tanzania with World Vision, and HIV research with clinical partners in Nigeria.', studies: ['World Vision Tanzania', 'HOMINY'] }
+  ];
+  const ring = document.querySelector('.ring'), chipnav = document.querySelector('.chipnav');
+  const panel = document.querySelector('.panel'), hubName = document.querySelector('.hub-name');
+  const step = 360 / TOPICS.length;
+  let rot = 0, selected = 0;
+  const nodes = TOPICS.map((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'node'; b.textContent = t.name;
+    b.style.setProperty('--a', (i * step) + 'deg');
+    b.addEventListener('click', () => select(i));
+    ring.appendChild(b);
+    const c = document.createElement('button');
+    c.type = 'button'; c.textContent = t.name;
+    c.addEventListener('click', () => select(i));
+    chipnav.appendChild(c);
+    return [b, c];
+  });
+  function select(i){
+    const target = -i * step;
+    let delta = ((target - rot) % 360 + 540) % 360 - 180;   // shortest way round
+    rot += delta;
+    ring.style.setProperty('--rot', rot + 'deg');
+    selected = i;
+    nodes.forEach(([b, c], k) => { b.setAttribute('aria-pressed', k === i); c.setAttribute('aria-pressed', k === i); });
+    const t = TOPICS[i];
+    hubName.textContent = t.name;
+    panel.querySelector('.kicker').textContent = `Topic ${i + 1} of ${TOPICS.length}`;
+    panel.querySelector('h3').textContent = t.name;
+    panel.querySelector('p').textContent = t.text;
+    panel.querySelector('.studies').innerHTML = t.studies.map(s => `<span>${s}</span>`).join('');
+  }
+  select(0);
+  // one slow turn the first time the wheel comes into view
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    ring.style.transition = 'none'; ring.querySelectorAll('.node').forEach(n => n.style.transition = 'none');
+    ring.style.setProperty('--rot', '360deg');
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      requestAnimationFrame(() => {
+        const slow = 'transform 2.4s cubic-bezier(.3,.1,.2,1)';
+        ring.style.transition = slow; ring.querySelectorAll('.node').forEach(n => n.style.transition = slow + ',background .3s,color .3s,border-color .3s');
+        ring.style.setProperty('--rot', rot + 'deg');
+        setTimeout(() => { ring.style.transition = ''; ring.querySelectorAll('.node').forEach(n => n.style.transition = ''); }, 2500);
+      });
+    }, { threshold: .4 });
+    io.observe(document.querySelector('.wheel'));
+  }
+
+  /* ---------- photos: find each file whatever its extension, drop missing ones ---------- */
+  const EXT = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG', 'webp'];
+  const candidates = name => ['', 'assets/'].flatMap(dir => EXT.map(e => `${dir}${name}.${e}`));
+  function loadPhoto(img, onFail){
+    const list = candidates(img.dataset.photo); let i = 0;
+    img.addEventListener('error', () => { i++; if (i < list.length) img.src = list[i]; else onFail(); });
+    img.src = list[0];
+  }
+  const hero = document.querySelector('.arch img');
+  loadPhoto(hero, () => hero.remove());
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function updateCounts(){
+    tabs.forEach(t => {
+      const p = document.getElementById(t.getAttribute('aria-controls'));
+      const n = p.querySelectorAll('figure').length;
+      t.querySelector('small').textContent = n ? n : '';
+      t.hidden = n === 0;
+    });
+    if (tabs.every(t => t.hidden)) document.getElementById('frames').hidden = true;
+  }
+  document.querySelectorAll('.photos figure').forEach(fig => {
+    loadPhoto(fig.querySelector('img'), () => { fig.remove(); updateCounts(); });
+  });
+  updateCounts();
+
+  /* ---------- tabs ---------- */
+  function openTab(tab, focus){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => openTab(t));
+    t.addEventListener('keydown', e => {
+      const vis = tabs.filter(x => !x.hidden), k = vis.indexOf(t);
+      if (e.key === 'ArrowRight') openTab(vis[(k + 1) % vis.length], true);
+      if (e.key === 'ArrowLeft') openTab(vis[(k - 1 + vis.length) % vis.length], true);
+    });
+  });
+
+  /* ---------- filmstrip arrows ---------- */
+  const strip = document.querySelector('.strip');
+  const by = () => (strip.querySelector('figure')?.offsetWidth || 250) + 16;
+  document.querySelector('.film-prev').addEventListener('click', () => strip.scrollBy({ left: -by() * 2, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  document.querySelector('.film-next').addEventListener('click', () => strip.scrollBy({ left: by() * 2, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  /* ---------- lightbox ---------- */
+  const box = document.querySelector('.lightbox'), boxImg = box.querySelector('img'),
+        boxCap = box.querySelector('.lb-cap'), boxCount = box.querySelector('.lb-count');
+  let set = [], idx = 0;
+  const caption = f => f.dataset.caption || f.querySelector('figcaption')?.textContent || '';
+  function show(){
+    const f = set[idx], im = f.querySelector('img');
+    boxImg.src = im.currentSrc || im.src; boxImg.alt = im.alt;
+    boxCap.textContent = caption(f);
+    boxCount.textContent = `${idx + 1} / ${set.length}`;
+  }
+  const move = d => { idx = (idx + d + set.length) % set.length; show(); };
+  document.querySelectorAll('.photos').forEach(gal => {
+    gal.addEventListener('click', e => {
+      const f = e.target.closest('figure'); if (!f) return;
+      set = [...gal.querySelectorAll('figure')]; idx = set.indexOf(f); show(); box.showModal();
+    });
+    gal.querySelectorAll('figure').forEach(f => {
+      f.tabIndex = 0;
+      f.addEventListener('keydown', e => { if (e.key === 'Enter') f.click(); });
+    });
+  });
+  box.querySelector('.lb-prev').addEventListener('click', () => move(-1));
+  box.querySelector('.lb-next').addEventListener('click', () => move(1));
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  document.addEventListener('keydown', e => { if (!box.open) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
 </script>
 </body>
 </html>
